@@ -72,7 +72,7 @@ public class Controller {
     private void handlePairMatching(Result result, InputInformation information, Crews crews) {
         // 이미 생성된 정보가 있을 때
         if (result.isExist(information)) {
-            String rematching = inputView.readRematching();
+            String rematching = readRematching();
             if ("아니오".equals(rematching)) {
                 return;
             }
@@ -92,6 +92,12 @@ public class Controller {
             }
         }
         throw new IllegalArgumentException("3회 시도까지 매칭이 되지 않았습니다.");
+    }
+
+    private String readRematching() {
+        return retryUntilValid(() ->
+                InputParser.parseYesOrNo(inputView.readRematching())
+        );
     }
 
     private void handlePrintPairMatching(Result result, InputInformation courseAndLevelAndMission) {

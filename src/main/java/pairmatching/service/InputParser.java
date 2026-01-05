@@ -16,4 +16,11 @@ public class InputParser {
         }
     }
 
+    public static String parseYesOrNo(String input) {
+        if ("네".equals(input.trim()) || "아니오".equals(input.trim())) {
+            return input.trim();
+        }
+        throw new IllegalArgumentException("네 또는 아니오로 입력해주세요.");
+    }
+
 }
