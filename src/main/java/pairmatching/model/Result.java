@@ -69,6 +69,10 @@ public class Result {
 
         List<List<String>> pairsX = sameLevelPairs.get(x);
         List<List<String>> pairsY = sameLevelPairs.get(y);
+        if (pairsX == null || pairsY == null) {
+            return;
+        }
+
         for (int i = 0; i < pairsX.size(); i++) {
             for (int j = i + 1; j < pairsY.size(); j++) {
                 check(pairsX.get(i), pairsY.get(j));
