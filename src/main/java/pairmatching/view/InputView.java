@@ -23,6 +23,13 @@ public class InputView {
         return Console.readLine();
     }
 
+    public String readRematching() {
+        System.out.println();
+        System.out.println("매칭 정보가 있습니다. 다시 매칭하시겠습니까?");
+        System.out.println("네 | 아니오");
+        return Console.readLine();
+    }
+
     private void printWooWaInformation() {
         System.out.println("#############################################");
         System.out.println("과정: " + Course.BACKEND.name() + " | " + Course.FRONTEND.name());

@@ -62,7 +62,12 @@ public class Controller {
     }
 
     private void handlePairMatching(Result result, InputInformation information, Crews crews) {
-        // TODO: result를 보고 이미 있는 정보인지 확인.
+        if (result.isExist(information)) {
+            String rematching = inputView.readRematching();
+            if ("아니오".equals(rematching)) {
+                return;
+            }
+        }
         List<List<String>> pairs = crews.pairMatching(information.getCourse());
         // TODO: result와 비교하여 같은 레벨 중복이 없는지.
     }
