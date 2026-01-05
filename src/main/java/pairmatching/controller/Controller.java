@@ -5,6 +5,7 @@ import static pairmatching.service.FileReaderService.FRONTEND_CREW_DIR;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 import pairmatching.model.Course;
 import pairmatching.model.Crew;
 import pairmatching.model.Crews;
@@ -37,26 +38,33 @@ public class Controller {
                 result = Result.init();
                 continue;
             }
-
-            InputInformation courseAndLevelAndMission = readCourseAndLevelAndMission();
+            
             if ("1".equals(function)) {
+                InputInformation courseAndLevelAndMission = readCourseAndLevelAndMission();
                 handlePairMatching(result, courseAndLevelAndMission, crews);
             }
-            handlePrintPairMatching(result, courseAndLevelAndMission);
+            if ("2".equals(function)) {
+                InputInformation courseAndLevelAndMission = readCourseAndLevelAndMission();
+                handlePrintPairMatching(result, courseAndLevelAndMission);
+            }
         }
     }
 
     private List<Crew> readCrews(String dir, Course course) {
-        List<String> names = FileReaderService.readFile(dir);
-        List<Crew> crews = new ArrayList<>();
-        for (String name : names) {
-            crews.add(Crew.from(course, name));
-        }
-        return crews;
+        return retryUntilValid(() -> {
+            List<String> names = FileReaderService.readFile(dir);
+            List<Crew> crews = new ArrayList<>();
+            for (String name : names) {
+                crews.add(Crew.from(course, name));
+            }
+            return crews;
+        });
     }
 
     private InputInformation readCourseAndLevelAndMission() {
-        return InputParser.parseCourseAndLevelAndMission(inputView.readCourseAndLevelAndMission());
+        return retryUntilValid(() ->
+                InputParser.parseCourseAndLevelAndMission(inputView.readCourseAndLevelAndMission())
+        );
     }
 
     private void handlePairMatching(Result result, InputInformation information, Crews crews) {
@@ -87,6 +95,16 @@ public class Controller {
     private void handlePrintPairMatching(Result result, InputInformation courseAndLevelAndMission) {
         List<List<String>> pairs = result.getPairs(courseAndLevelAndMission);
         outputView.printPairMatching(pairs);
+    }
+
+    private <T> T retryUntilValid(Supplier<T> supplier) {
+        while (true) {
+            try {
+                return supplier.get();
+            } catch (IllegalArgumentException e) {
+                outputView.printErrorMsg(e.getMessage());
+            }
+        }
     }
 
 }

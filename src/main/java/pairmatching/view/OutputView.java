@@ -5,6 +5,10 @@ import java.util.StringJoiner;
 
 public class OutputView {
 
+    public void printErrorMsg(String msg) {
+        System.out.println("[ERROR] " + msg);
+    }
+
     public void printPairMatching(List<List<String>> pairs) {
         System.out.println();
         if (pairs == null) {
