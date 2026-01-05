@@ -41,11 +41,8 @@ public class Controller {
             InputInformation courseAndLevelAndMission = readCourseAndLevelAndMission();
             if ("1".equals(function)) {
                 handlePairMatching(result, courseAndLevelAndMission, crews);
-                continue;
             }
-            if ("2".equals(function)) {
-                handlePrintPairMatching(result, courseAndLevelAndMission);
-            }
+            handlePrintPairMatching(result, courseAndLevelAndMission);
         }
     }
 
