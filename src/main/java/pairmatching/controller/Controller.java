@@ -34,7 +34,7 @@ public class Controller {
         String function;
         while (!"Q".equals(function = inputView.readFunctionSelect())) {
             if ("3".equals(function)) {
-                result.reset();
+                result = Result.init();
                 continue;
             }
 
@@ -69,6 +69,7 @@ public class Controller {
             }
         }
         List<List<String>> pairs = crews.pairMatching(information.getCourse());
+        result.put(information, pairs);
         // TODO: result와 비교하여 같은 레벨 중복이 없는지.
     }
 
