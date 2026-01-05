@@ -9,17 +9,16 @@ public class Result {
     private Map<Course, Map<Level, Map<Mission, List<List<String>>>>> result;
 
     private Result() {
-        Map<Mission, List<List<String>>> missionTemp = new HashMap<>();
-        for (Mission mission : Mission.values()) {
-            missionTemp.put(mission, null);
-        }
-        Map<Level, Map<Mission, List<List<String>>>> levelTemp = new HashMap<>();
+        Map<Level, Map<Mission, List<List<String>>>> temp = new HashMap<>();
         for (Level level : Level.values()) {
-            levelTemp.put(level, missionTemp);
+            temp.put(level, new HashMap<>());
+            for (Mission mission : Mission.values(level)) {
+                temp.get(level).put(mission, null);
+            }
         }
         this.result = new HashMap<>();
         for (Course course : Course.values()) {
-            result.put(course, levelTemp);
+            result.put(course, temp);
         }
     }
 
