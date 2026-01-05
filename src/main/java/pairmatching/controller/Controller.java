@@ -44,6 +44,7 @@ public class Controller {
                 continue;
             }
             if ("2".equals(function)) {
+                handlePrintPairMatching(result, courseAndLevelAndMission);
             }
         }
     }
@@ -84,6 +85,11 @@ public class Controller {
             }
         }
         throw new IllegalArgumentException("3회 시도까지 매칭이 되지 않았습니다.");
+    }
+
+    private void handlePrintPairMatching(Result result, InputInformation courseAndLevelAndMission) {
+        List<List<String>> pairs = result.getPairs(courseAndLevelAndMission);
+        outputView.printPairMatching(pairs);
     }
 
 }

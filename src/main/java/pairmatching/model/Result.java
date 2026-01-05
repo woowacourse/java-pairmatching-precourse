@@ -26,10 +26,14 @@ public class Result {
         return new Result();
     }
 
-    public boolean isExist(InputInformation information) {
+    public List<List<String>> getPairs(InputInformation information) {
         return result.get(information.getCourse())
                 .get(information.getLevel())
-                .get(information.getMission()) != null;
+                .get(information.getMission());
+    }
+
+    public boolean isExist(InputInformation information) {
+        return getPairs(information) != null;
     }
 
     public void put(InputInformation information, List<List<String>> pairs) {
