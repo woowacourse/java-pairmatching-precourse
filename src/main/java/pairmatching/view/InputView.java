@@ -1,4 +1,38 @@
 package pairmatching.view;
 
+import camp.nextstep.edu.missionutils.Console;
+import pairmatching.model.Course;
+import pairmatching.model.Mission;
+
 public class InputView {
+
+    public String readFunctionSelect() {
+        System.out.println("기능을 선택하세요.");
+        System.out.println("1. 페어 매칭");
+        System.out.println("2. 페어 조회");
+        System.out.println("3. 페어 초기화");
+        System.out.println("Q. 종료");
+        return Console.readLine();
+    }
+
+    public String readPairMatchingInformation() {
+        System.out.println();
+        printWooWaInformation();
+        System.out.println("과정, 레벨, 미션을 선택하세요.");
+        System.out.println("ex) 백엔드, 레벨1, 자동차경주");
+        return Console.readLine();
+    }
+
+    private void printWooWaInformation() {
+        System.out.println("#############################################");
+        System.out.println("과정: " + Course.BACKEND.name() + " | " + Course.FRONTEND.name());
+        System.out.println("미션: ");
+        System.out.println(Mission.level1());
+        System.out.println(Mission.level2());
+        System.out.println(Mission.level3());
+        System.out.println(Mission.level4());
+        System.out.println(Mission.level5());
+        System.out.println("#############################################");
+    }
+
 }

@@ -24,11 +24,27 @@ public class Controller {
         Crews backendCrews = readCrews(BACKEND_CREW_DIR, Course.BACKEND);
         Crews frontendCrews = readCrews(FRONTEND_CREW_DIR, Course.FRONTEND);
 
+        String function;
+        while (!"Q".equals(function = inputView.readFunctionSelect())) {
+            if ("1".equals(function)) {
+                pairMatching(backendCrews, frontendCrews);
+            }
+            if ("2".equals(function)) {
+                return;
+            }
+            if ("3".equals(function)) {
+                return;
+            }
+        }
     }
 
     private Crews readCrews(String dir, Course course) {
         List<String> names = FileReaderService.readFile(dir);
         return Crews.from(names, course);
+    }
+
+    private void pairMatching(Crews backendCrews, Crews frontendCrews) {
+        inputView.readPairMatchingInformation();
     }
 
 }
