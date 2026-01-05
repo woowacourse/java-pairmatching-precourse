@@ -19,4 +19,24 @@ public enum Mission {
         this.name = name;
     }
 
+    public static String level1() {
+        return RACING_CAR.name + " | " + LOTTO.name + " | " + NUMBER_BASEBALL;
+    }
+
+    public static String level2() {
+        return SHOPPING_CART.name + " | " + PAYMENT.name + " | " + SUBWAY;
+    }
+
+    public static String level3() {
+        return "";
+    }
+
+    public static String level4() {
+        return IMPROVEMENT.name + " | " + DEPLOY.name;
+    }
+
+    public static String level5() {
+        return "";
+    }
+
 }
