@@ -41,9 +41,7 @@ public class Controller {
             }
 
             if ("1".equals(function)) {
-                InputInformation courseAndLevelAndMission = readCourseAndLevelAndMission();
-                handlePairMatching(result, courseAndLevelAndMission, crews);
-                handlePrintPairMatching(result, courseAndLevelAndMission);
+                handlePairMatchingProcess(result, crews);
             }
             if ("2".equals(function)) {
                 InputInformation courseAndLevelAndMission = readCourseAndLevelAndMission();
@@ -69,12 +67,21 @@ public class Controller {
         );
     }
 
+    private Object handlePairMatchingProcess(Result result, Crews crews) {
+        return retryUntilValid(() -> {
+            InputInformation courseAndLevelAndMission = readCourseAndLevelAndMission();
+            handlePairMatching(result, courseAndLevelAndMission, crews);
+            handlePrintPairMatching(result, courseAndLevelAndMission);
+            return null;
+        });
+    }
+
     private void handlePairMatching(Result result, InputInformation information, Crews crews) {
         // 이미 생성된 정보가 있을 때
         if (result.isExist(information)) {
             String rematching = readRematching();
             if ("아니오".equals(rematching)) {
-                return;
+                throw new IllegalStateException();
             }
         }
 
@@ -111,6 +118,8 @@ public class Controller {
                 return supplier.get();
             } catch (IllegalArgumentException e) {
                 outputView.printErrorMsg(e.getMessage());
+            } catch (IllegalStateException e) {
+                continue;
             }
         }
     }
