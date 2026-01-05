@@ -15,7 +15,7 @@ public class InputView {
         return Console.readLine();
     }
 
-    public String readPairMatchingInformation() {
+    public String readCourseAndLevelAndMission() {
         System.out.println();
         printWooWaInformation();
         System.out.println("과정, 레벨, 미션을 선택하세요.");
