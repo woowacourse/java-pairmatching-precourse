@@ -36,9 +36,10 @@ public class Controller {
         while (!"Q".equals(function = inputView.readFunctionSelect())) {
             if ("3".equals(function)) {
                 result = Result.init();
+                outputView.printInitMsg();
                 continue;
             }
-            
+
             if ("1".equals(function)) {
                 InputInformation courseAndLevelAndMission = readCourseAndLevelAndMission();
                 handlePairMatching(result, courseAndLevelAndMission, crews);
