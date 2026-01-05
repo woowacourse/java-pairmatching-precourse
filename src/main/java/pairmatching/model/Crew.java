@@ -14,4 +14,8 @@ public class Crew {
         return new Crew(course, name);
     }
 
+    public String getName() {
+        return name;
+    }
+
 }
