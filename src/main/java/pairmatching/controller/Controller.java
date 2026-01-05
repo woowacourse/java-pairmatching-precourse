@@ -6,6 +6,7 @@ import static pairmatching.service.FileReaderService.FRONTEND_CREW_DIR;
 import java.util.List;
 import pairmatching.model.Course;
 import pairmatching.model.Crews;
+import pairmatching.model.Result;
 import pairmatching.service.FileReaderService;
 import pairmatching.view.InputView;
 import pairmatching.view.OutputView;
@@ -24,6 +25,19 @@ public class Controller {
         Crews backendCrews = readCrews(BACKEND_CREW_DIR, Course.BACKEND);
         Crews frontendCrews = readCrews(FRONTEND_CREW_DIR, Course.FRONTEND);
 
+        Result result = Result.init();
+        String function;
+        while (!"Q".equals(function = inputView.readFunctionSelect())) {
+            if ("1".equals(function)) {
+                return;
+            }
+            if ("2".equals(function)) {
+                return;
+            }
+            if ("3".equals(function)) {
+                result.reset();
+            }
+        }
     }
 
     private Crews readCrews(String dir, Course course) {
