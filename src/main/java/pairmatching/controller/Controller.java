@@ -3,10 +3,12 @@ package pairmatching.controller;
 import static pairmatching.service.FileReaderService.BACKEND_CREW_DIR;
 import static pairmatching.service.FileReaderService.FRONTEND_CREW_DIR;
 
+import java.util.ArrayList;
 import java.util.List;
 import pairmatching.model.Course;
+import pairmatching.model.Crew;
 import pairmatching.model.Crews;
-import pairmatching.model.Information;
+import pairmatching.model.InputInformation;
 import pairmatching.model.Result;
 import pairmatching.service.FileReaderService;
 import pairmatching.service.InputParser;
@@ -24,8 +26,9 @@ public class Controller {
     }
 
     public void run() {
-        Crews backendCrews = readCrews(BACKEND_CREW_DIR, Course.BACKEND);
-        Crews frontendCrews = readCrews(FRONTEND_CREW_DIR, Course.FRONTEND);
+        List<Crew> backendCrews = readCrews(BACKEND_CREW_DIR, Course.BACKEND);
+        List<Crew> frontendCrews = readCrews(FRONTEND_CREW_DIR, Course.FRONTEND);
+        Crews crews = new Crews(backendCrews, frontendCrews);
 
         Result result = Result.init();
         String function;
@@ -35,9 +38,9 @@ public class Controller {
                 continue;
             }
 
-            Information courseAndLevelAndMission = readCourseAndLevelAndMission();
+            InputInformation courseAndLevelAndMission = readCourseAndLevelAndMission();
             if ("1".equals(function)) {
-
+                handlePairMatching(result, courseAndLevelAndMission);
                 continue;
             }
             if ("2".equals(function)) {
@@ -45,13 +48,27 @@ public class Controller {
         }
     }
 
-    private Crews readCrews(String dir, Course course) {
+    private List<Crew> readCrews(String dir, Course course) {
         List<String> names = FileReaderService.readFile(dir);
-        return Crews.from(names, course);
+        List<Crew> crews = new ArrayList<>();
+        for (String name : names) {
+            crews.add(Crew.from(course, name));
+        }
+        return crews;
     }
 
-    private Information readCourseAndLevelAndMission() {
+    private InputInformation readCourseAndLevelAndMission() {
         return InputParser.parseCourseAndLevelAndMission(inputView.readCourseAndLevelAndMission());
+    }
+
+    private void handlePairMatching(Result result, InputInformation information) {
+        Course course = information.getCourse();
+        if (course == Course.BACKEND) {
+
+        }
+        if (course == Course.FRONTEND) {
+
+        }
     }
 
 }
