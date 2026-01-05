@@ -14,4 +14,13 @@ public enum Level {
         this.name = name;
     }
 
+    public static Level from(String name) {
+        for (Level level : Level.values()) {
+            if (level.name.equals(name)) {
+                return level;
+            }
+        }
+        throw new IllegalArgumentException("없는 레벨입니다.");
+    }
+
 }

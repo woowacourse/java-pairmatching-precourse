@@ -34,12 +34,21 @@ public enum Mission {
         return missions;
     }
 
+    public static Mission from(String name) {
+        for (Mission mission : Mission.values()) {
+            if (mission.name.equals(name)) {
+                return mission;
+            }
+        }
+        throw new IllegalArgumentException("없는 미션입니다.");
+    }
+
     public static String level1() {
-        return RACING_CAR.name + " | " + LOTTO.name + " | " + NUMBER_BASEBALL;
+        return RACING_CAR.name + " | " + LOTTO.name + " | " + NUMBER_BASEBALL.name;
     }
 
     public static String level2() {
-        return SHOPPING_CART.name + " | " + PAYMENT.name + " | " + SUBWAY;
+        return SHOPPING_CART.name + " | " + PAYMENT.name + " | " + SUBWAY.name;
     }
 
     public static String level3() {

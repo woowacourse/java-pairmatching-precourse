@@ -13,7 +13,11 @@ public class InputInformation {
     }
 
     public static InputInformation from(String course, String level, String mission) {
-        return new InputInformation(Course.valueOf(course), Level.valueOf(level), Mission.valueOf(mission));
+        return new InputInformation(
+                Course.from(course.trim()),
+                Level.from(level.trim()),
+                Mission.from(mission.trim())
+        );
     }
 
     public Course getCourse() {

@@ -7,8 +7,12 @@ public class OutputView {
 
     public void printPairMatching(List<List<String>> pairs) {
         System.out.println();
-        System.out.println("페어 매칭 결과입니다.");
+        if (pairs == null) {
+            System.out.println("페어 매칭 결과가 없습니다.");
+            return;
+        }
 
+        System.out.println("페어 매칭 결과입니다.");
         for (List<String> pair : pairs) {
             StringJoiner stringJoiner = new StringJoiner(" : ");
             for (String name : pair) {

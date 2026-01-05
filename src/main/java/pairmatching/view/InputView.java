@@ -32,13 +32,13 @@ public class InputView {
 
     private void printWooWaInformation() {
         System.out.println("#############################################");
-        System.out.println("과정: " + Course.BACKEND.name() + " | " + Course.FRONTEND.name());
+        System.out.println("과정: " + Course.BACKEND.getName() + " | " + Course.FRONTEND.getName());
         System.out.println("미션: ");
-        System.out.println(Mission.level1());
-        System.out.println(Mission.level2());
-        System.out.println(Mission.level3());
-        System.out.println(Mission.level4());
-        System.out.println(Mission.level5());
+        System.out.println(" - 레벨1: " + Mission.level1());
+        System.out.println(" - 레벨2: " + Mission.level2());
+        System.out.println(" - 레벨3: " + Mission.level3());
+        System.out.println(" - 레벨4: " + Mission.level4());
+        System.out.println(" - 레벨5: " + Mission.level5());
         System.out.println("#############################################");
     }
 
