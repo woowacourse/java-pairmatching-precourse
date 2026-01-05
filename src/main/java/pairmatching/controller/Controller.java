@@ -62,15 +62,28 @@ public class Controller {
     }
 
     private void handlePairMatching(Result result, InputInformation information, Crews crews) {
+        // 이미 생성된 정보가 있을 때
         if (result.isExist(information)) {
             String rematching = inputView.readRematching();
             if ("아니오".equals(rematching)) {
                 return;
             }
         }
-        List<List<String>> pairs = crews.pairMatching(information.getCourse());
-        result.put(information, pairs);
-        // TODO: result와 비교하여 같은 레벨 중복이 없는지.
+
+        int retry = 0;
+        while (retry < 3) {
+            try {
+                // 정보 생성 및 저장
+                List<List<String>> pairs = crews.pairMatching(information.getCourse());
+                result.put(information, pairs);
+                // 같은 레벨에서 같은 크루가 두 번 이상 만나는지 검사
+                result.isAlreadyMatched();
+                return;
+            } catch (IllegalArgumentException e) {
+                retry++;
+            }
+        }
+        throw new IllegalArgumentException("3회 시도까지 매칭이 되지 않았습니다.");
     }
 
 }

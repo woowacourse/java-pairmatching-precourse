@@ -1,5 +1,8 @@
 package pairmatching.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public enum Mission {
 
     RACING_CAR("자동차경주", Level.LEVEL1),
@@ -19,6 +22,16 @@ public enum Mission {
     Mission(String name, Level level) {
         this.name = name;
         this.level = level;
+    }
+
+    public static List<Mission> values(Level level) {
+        List<Mission> missions = new ArrayList<>();
+        for (Mission mission : Mission.values()) {
+            if (mission.level == level) {
+                missions.add(mission);
+            }
+        }
+        return missions;
     }
 
     public static String level1() {

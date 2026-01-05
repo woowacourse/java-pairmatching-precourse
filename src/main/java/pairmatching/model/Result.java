@@ -38,4 +38,54 @@ public class Result {
                 .put(information.getMission(), pairs);
     }
 
+    public void isAlreadyMatched() {
+        for (Course course : Course.values()) {
+            for (Level level : Level.values()) {
+                validateAlreadyMatched(result.get(course).get(level), level);
+            }
+        }
+    }
+
+    private void validateAlreadyMatched(Map<Mission, List<List<String>>> sameLevelPairs, Level level) {
+        if (sameLevelPairs.isEmpty()) {
+            return;
+        }
+
+        for (Mission x : Mission.values(level)) {
+            for (Mission y : Mission.values(level)) {
+                checkSameLevel(sameLevelPairs, x, y);
+            }
+        }
+    }
+
+    private void checkSameLevel(Map<Mission, List<List<String>>> sameLevelPairs, Mission x, Mission y) {
+        if (x == y) {
+            return;
+        }
+
+        List<List<String>> pairsX = sameLevelPairs.get(x);
+        List<List<String>> pairsY = sameLevelPairs.get(y);
+        for (int i = 0; i < pairsX.size(); i++) {
+            for (int j = i + 1; j < pairsY.size(); j++) {
+                check(pairsX.get(i), pairsY.get(j));
+            }
+        }
+    }
+
+    private void check(List<String> pairX, List<String> pairY) {
+        if (pairX.size() != pairY.size()) {
+            return;
+        }
+
+        pairX.sort(String::compareTo);
+        pairY.sort(String::compareTo);
+
+        for (int i = 0; i < pairX.size(); i++) {
+            if (!pairX.get(i).equals(pairY.get(i))) {
+                return;
+            }
+        }
+        throw new IllegalArgumentException("중복되는 페어가 있으므로 다시 섞습니다.");
+    }
+
 }
