@@ -40,7 +40,7 @@ public class Controller {
 
             InputInformation courseAndLevelAndMission = readCourseAndLevelAndMission();
             if ("1".equals(function)) {
-                handlePairMatching(result, courseAndLevelAndMission);
+                handlePairMatching(result, courseAndLevelAndMission, crews);
                 continue;
             }
             if ("2".equals(function)) {
@@ -61,14 +61,10 @@ public class Controller {
         return InputParser.parseCourseAndLevelAndMission(inputView.readCourseAndLevelAndMission());
     }
 
-    private void handlePairMatching(Result result, InputInformation information) {
-        Course course = information.getCourse();
-        if (course == Course.BACKEND) {
-
-        }
-        if (course == Course.FRONTEND) {
-
-        }
+    private void handlePairMatching(Result result, InputInformation information, Crews crews) {
+        // TODO: result를 보고 이미 있는 정보인지 확인.
+        List<List<String>> pairs = crews.pairMatching(information.getCourse());
+        // TODO: result와 비교하여 같은 레벨 중복이 없는지.
     }
 
 }
