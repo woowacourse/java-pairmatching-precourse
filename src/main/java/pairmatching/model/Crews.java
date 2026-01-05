@@ -27,10 +27,10 @@ public class Crews {
 
     private List<List<String>> makePair(List<String> crewNames) {
         List<List<String>> pairs = new ArrayList<>();
-        for (int i = 0; i < crewNames.size(); i += 2) {
+        for (int i = 1; i < crewNames.size(); i += 2) {
             List<String> pair = new ArrayList<>();
+            pair.add(crewNames.get(i - 1));
             pair.add(crewNames.get(i));
-            pair.add(crewNames.get(i + 1));
             pairs.add(pair);
         }
 
